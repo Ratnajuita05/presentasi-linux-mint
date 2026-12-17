@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MATERI PRESENTASI & LAPORAN: Analisis Sistem Operasi Linux Mint
+  Penyaji: Ratna Juita (NIM 51250080), Institut Teknologi Sains Bandung
+
+  Satu berkas XML untuk dua tampilan:
+    <slide>   isi slide untuk MODE PRESENTASI
+    <laporan> isi lengkap (naratif) untuk MODE LAPORAN
+  Elemen slide: <judul>, <paragraf>, <poin>, <tabel>/<baris>/<sel>, <kartu judul="">,
+    <kode>, <lapisan>/<lapis>, <cluster>/<node peran="">, <sumber>
+  <kolom> membagi isi slide menjadi dua kolom; padat="ya" mengecilkan huruf.
+  Teks boleh memuat <b>, <i>, <kode>, <br/>.
+-->
+<presentasi judul="Analisis Sistem Operasi Linux Mint" subjudul="Performa, Optimasi, Sistem Terdistribusi, Perbandingan dengan Mobile OS, dan Tren Riset OS" penyusun="Ratna Juita" nim="51250080" matakuliah="Sistem Operasi" institusi="Institut Teknologi Sains Bandung" tanggal="Desember 2026">
+  <bab no="I" judul="Pengertian Linux Mint" ikon="linux" deskripsi="Definisi, kedudukan, versi, dan arsitektur Linux Mint">
+    <slide id="pengertian" padat="ya">
+      <judul>Apa itu Linux Mint dan arsitekturnya</judul>
+      <paragraf>Linux Mint adalah sistem operasi bebas dan open source dari keluarga distribusi Linux. Isinya kernel Linux sebagai inti, ditambah perangkat lunak GNU, server tampilan, desktop environment, dan aplikasi yang dikemas menjadi satu sistem siap pakai.</paragraf>
+      <poin>Dikembangkan oleh komunitas yang dipimpin <b>Clément Lefebvre</b>, rilis pertama <b>2006</b> (versi 1.0 "Ada")</poin>
+      <poin>Tujuan: desktop yang modern, elegan, nyaman, dan mudah dipakai</poin>
+      <poin>Berbasis <b>Ubuntu LTS</b>, yang berbasis Debian; edisi <b>LMDE</b> langsung berbasis Debian</poin>
+      <poin>Mengutamakan stabilitas dengan pembaruan yang konservatif</poin>
+      <lapisan>
+        <lapis>Aplikasi: Firefox, LibreOffice, XApps (Nemo, Timeshift, Warpinator)</lapis>
+        <lapis>Desktop environment: Cinnamon / MATE / Xfce</lapis>
+        <lapis>Server tampilan: X11 atau Wayland</lapis>
+        <lapis>Layanan sistem: systemd, NetworkManager, PipeWire</lapis>
+        <lapis>Pustaka dan utilitas GNU (glibc, bash, coreutils)</lapis>
+        <lapis>Kernel Linux: penjadwal, memori, sistem berkas, driver</lapis>
+        <lapis>Perangkat keras: CPU, RAM, disk, GPU, jaringan</lapis>
+      </lapisan>
+      <sumber>[23], [24], [1], B2</sumber>
+    </slide>
+    <slide id="profil">
+      <judul>Profil versi (per 15 Desember 2026)</judul>
+      <tabel>
+        <baris kepala="ya">
+          <sel>Aspek</sel>
+          <sel>Mint 22.3 "Zena" (stabil)</sel>
+          <sel>Mint 27 "Adrien" (beta)</sel>
+        </baris>
+        <baris>
+          <sel>Basis</sel>
+          <sel>Ubuntu 24.04 LTS</sel>
+          <sel>Ubuntu 26.04 LTS</sel>
+        </baris>
+        <baris>
+          <sel>Kernel</sel>
+          <sel>Linux 6.14 (ISO HWE: 7.0)</sel>
+          <sel>Linux 7.0</sel>
+        </baris>
+        <baris>
+          <sel>Desktop</sel>
+          <sel>Cinnamon 6.6</sel>
+          <sel>Cinnamon 6.8, Wayland stabil</sel>
+        </baris>
+        <baris>
+          <sel>Dukungan</sel>
+          <sel>Sampai 2029</sel>
+          <sel>Sampai 2031</sel>
+        </baris>
+        <baris>
+          <sel>Edisi</sel>
+          <sel>Cinnamon, MATE, Xfce</sel>
+          <sel>Cinnamon, MATE, Xfce</sel>
+        </baris>
+      </tabel>
+      <paragraf>Mulai 2026 Mint rilis setahun sekali dan nomor versi mengikuti tahun berikutnya, sehingga setelah 22.3 langsung menjadi 27.</paragraf>
+      <sumber>[1], [2], [16], [17], [18], [19]</sumber>
+    </slide>
+    <laporan>
+      <sub judul="1.1 Pengertian Linux Mint">
+        <p>Linux Mint adalah sistem operasi komputer yang bebas dan open source, termasuk keluarga distribusi Linux. Linux Mint terdiri dari kernel Linux sebagai inti, ditambah perangkat lunak GNU, server tampilan, desktop environment, dan aplikasi yang dikemas menjadi satu sistem siap pakai. Linux Mint dikembangkan oleh komunitas yang dipimpin Clément Lefebvre dan pertama kali dirilis pada 2006 (versi 1.0 "Ada"). Tujuannya adalah menyediakan sistem operasi yang modern, elegan, nyaman, dan mudah digunakan [23], [24].</p>
+      </sub>
+      <sub judul="1.2 Kedudukan Linux Mint">
+        <p>Linux Mint dibangun di atas Ubuntu LTS, dan Ubuntu sendiri berbasis Debian. Dari Ubuntu, Mint mewarisi repositori paket dan kestabilannya, lalu menambahkan desktop Cinnamon buatannya sendiri, alat sistem bernama XApps (Nemo, Timeshift, Warpinator, System Information), serta kebijakan pembaruan yang konservatif. Edisi LMDE (Linux Mint Debian Edition) langsung berbasis Debian sehingga tidak bergantung pada Ubuntu [23], [24].</p>
+      </sub>
+      <sub judul="1.3 Ciri Khas">
+        <poin>Tampilan mirip Windows (menu di kiri bawah, panel di bawah) sehingga mudah dipelajari.</poin>
+        <poin>Codec multimedia dan driver mudah dipasang.</poin>
+        <poin>Ringan di perangkat lama, dengan pilihan desktop Cinnamon, MATE, atau Xfce.</poin>
+        <poin>Mengutamakan stabilitas; Flatpak dengan Flathub sudah dikonfigurasi di Software Manager [23].</poin>
+      </sub>
+      <sub judul="1.4 Versi Saat Ini (15 Desember 2026)">
+        <tabel>
+          <baris kepala="ya">
+            <sel>Aspek</sel>
+            <sel>Mint 22.3 "Zena" (stabil)</sel>
+            <sel>Mint 27 "Adrien" (beta)</sel>
+          </baris>
+          <baris>
+            <sel>Basis</sel>
+            <sel>Ubuntu 24.04 LTS</sel>
+            <sel>Ubuntu 26.04 LTS</sel>
+          </baris>
+          <baris>
+            <sel>Kernel</sel>
+            <sel>Linux 6.14 (ISO HWE: 7.0)</sel>
+            <sel>Linux 7.0</sel>
+          </baris>
+          <baris>
+            <sel>Desktop</sel>
+            <sel>Cinnamon 6.6</sel>
+            <sel>Cinnamon 6.8, Wayland stabil</sel>
+          </baris>
+          <baris>
+            <sel>Dukungan</sel>
+            <sel>Sampai 2029</sel>
+            <sel>Sampai 2031</sel>
+          </baris>
+        </tabel>
+        <p>Mulai 2026 Linux Mint hanya merilis satu versi per tahun, dan nomor versinya mengikuti tahun berikutnya. Karena itu setelah 22.3 langsung menjadi 27. Mint 27 juga mengganti installer Ubiquity dengan Live Installer dari LMDE [1], [2], [16], [17], [18], [19].</p>
+      </sub>
+      <sub judul="1.5 Arsitektur">
+        <p>Secara berlapis, Linux Mint tersusun dari perangkat keras, kernel Linux (penjadwal, manajemen memori, sistem berkas, driver), pustaka dan utilitas GNU, layanan sistem (systemd, NetworkManager, PipeWire), server tampilan (X11 atau Wayland), desktop environment, dan aplikasi pengguna [1], [B2].</p>
+      </sub>
+    </laporan>
+  </bab>
+  <bab no="II" judul="Landasan Teori" ikon="book" deskripsi="Konsep dasar sistem operasi sebagai pisau analisis">
+    <slide id="teori-os">
+      <judul>Sistem operasi: fungsi dan konsep dasar</judul>
+      <paragraf>Sistem operasi adalah program yang mengelola perangkat keras, menyediakan dasar bagi aplikasi, dan menjadi perantara antara pengguna dan perangkat keras (Silberschatz dkk., 2018).</paragraf>
+      <poin>
+        <b>Fungsi utama</b>: manajemen proses, manajemen memori, sistem berkas, perangkat I/O, keamanan, dan antarmuka (shell/GUI).</poin>
+      <kartu judul="Kinerja OS">Diukur dengan utilisasi CPU, memori, throughput dan latensi disk, waktu boot, dan waktu respons. Metodenya monitoring dan benchmarking.</kartu>
+      <kartu judul="Optimasi OS">Menyesuaikan parameter kernel, layanan, desktop, dan daya agar sumber daya lebih efisien tanpa mengorbankan stabilitas.</kartu>
+      <kartu judul="Sistem terdistribusi">Kumpulan elemen komputasi otonom yang tampak bagi pengguna sebagai satu sistem yang koheren (Tanenbaum &amp; van Steen, 2023).</kartu>
+      <kartu judul="Desktop vs mobile">OS desktop untuk multitasking penuh; mobile OS untuk baterai terbatas, layar sentuh, dan sensor.</kartu>
+      <sumber>B1, B2, B3</sumber>
+    </slide>
+    <slide id="teori-kernel">
+      <judul>Kernel dan jenis arsitekturnya</judul>
+      <paragraf>Kernel berjalan di kernel mode dan berhubungan langsung dengan perangkat keras. Aplikasi di user mode meminta layanan kernel melalui system call.</paragraf>
+      <tabel>
+        <baris kepala="ya">
+          <sel>Jenis</sel>
+          <sel>Ciri</sel>
+          <sel>Contoh</sel>
+        </baris>
+        <baris>
+          <sel>Monolitik</sel>
+          <sel>Semua layanan inti di satu ruang kernel; cepat, tetapi satu bug berdampak luas</sel>
+          <sel>Linux (Mint, Android)</sel>
+        </baris>
+        <baris>
+          <sel>Microkernel</sel>
+          <sel>Hanya fungsi minimum di kernel; layanan lain sebagai proses terpisah; lebih aman</sel>
+          <sel>HongMeng (HarmonyOS NEXT), seL4, Zircon</sel>
+        </baris>
+        <baris>
+          <sel>Hybrid</sel>
+          <sel>Gabungan keduanya</sel>
+          <sel>XNU (iOS, macOS), Windows NT</sel>
+        </baris>
+      </tabel>
+      <paragraf>Kernel Linux monolitik tetapi modular: driver dapat dimuat dan dilepas sebagai loadable kernel module.</paragraf>
+      <sumber>B2, [8], [22]</sumber>
+    </slide>
+    <slide id="teori-proses">
+      <judul>Proses, penjadwalan, dan memori</judul>
+      <poin>
+        <b>Proses</b> adalah program yang sedang dieksekusi, dengan status new, ready, running, waiting, dan terminated.</poin>
+      <poin>
+        <b>Penjadwal CPU</b> memilih proses yang berjalan. Kriterianya utilisasi CPU dan throughput tinggi, serta waiting time dan response time rendah. Algoritma klasik: FCFS, SJF, Round Robin, Priority.</poin>
+      <poin>
+        <b>Memori virtual</b>: setiap proses punya ruang alamat sendiri yang dipetakan ke RAM melalui <b>paging</b> (halaman sekitar 4 KB).</poin>
+      <poin>Bila RAM penuh, halaman dipindah ke <b>swap</b>; bila habis, OS menghentikan proses (OOM killer, lmkd, Jetsam).</poin>
+      <poin>
+        <b>Sistem berkas</b>: ext4 (journaling), Btrfs (copy-on-write, snapshot), XFS (throughput tinggi).</poin>
+      <sumber>B1, B2, [13]</sumber>
+    </slide>
+    <laporan>
+      <sub judul="2.1 Pengertian Sistem Operasi">
+        <p>Sistem operasi (OS) adalah perangkat lunak yang menjadi perantara antara pengguna dan perangkat keras komputer. Menurut Silberschatz, Galvin, dan Gagne, sistem operasi adalah program yang mengelola perangkat keras komputer, menyediakan dasar bagi program aplikasi, dan bertindak sebagai perantara antara pengguna dan perangkat keras [B1]. Tanpa OS, setiap aplikasi harus mengatur sendiri CPU, memori, dan perangkat masukan/keluaran.</p>
+        <p>Fungsi utama sistem operasi meliputi:</p>
+        <poin>
+          <b>Manajemen proses</b>: membuat, menjadwalkan, dan menghentikan program yang berjalan.</poin>
+        <poin>
+          <b>Manajemen memori</b>: membagi RAM ke setiap proses dan memakai memori virtual bila RAM kurang.</poin>
+        <poin>
+          <b>Manajemen penyimpanan</b>: menyimpan data dalam bentuk berkas dan direktori.</poin>
+        <poin>
+          <b>Manajemen I/O</b>: mengatur komunikasi dengan perangkat melalui driver.</poin>
+        <poin>
+          <b>Keamanan dan proteksi</b>: membatasi akses pengguna dan proses.</poin>
+        <poin>
+          <b>Antarmuka pengguna</b>: shell (baris perintah) dan antarmuka grafis (GUI).</poin>
+      </sub>
+      <sub judul="2.2 Kernel dan Jenis Arsitekturnya">
+        <p>Kernel adalah inti sistem operasi yang berjalan di <i>kernel mode</i> dan berhubungan langsung dengan perangkat keras. Aplikasi berjalan di <i>user mode</i> dan meminta layanan kernel melalui <i>system call</i> [B2].</p>
+        <tabel>
+          <baris kepala="ya">
+            <sel>Jenis</sel>
+            <sel>Ciri</sel>
+            <sel>Contoh</sel>
+          </baris>
+          <baris>
+            <sel>Monolitik</sel>
+            <sel>Semua layanan inti berada di satu ruang kernel; cepat, tetapi satu bug dapat memengaruhi seluruh sistem</sel>
+            <sel>Linux (Linux Mint, Android)</sel>
+          </baris>
+          <baris>
+            <sel>Microkernel</sel>
+            <sel>Kernel hanya berisi fungsi minimum; layanan lain berjalan sebagai proses terpisah; lebih aman dan modular</sel>
+            <sel>HongMeng (HarmonyOS NEXT), seL4, Zircon</sel>
+          </baris>
+          <baris>
+            <sel>Hybrid</sel>
+            <sel>Gabungan monolitik dan microkernel</sel>
+            <sel>XNU (iOS, macOS), Windows NT</sel>
+          </baris>
+        </tabel>
+        <p>Kernel Linux bersifat monolitik tetapi modular: driver dapat dimuat dan dilepas saat sistem berjalan sebagai <i>loadable kernel module</i> [B2], [8], [22].</p>
+      </sub>
+      <sub judul="2.3 Proses dan Penjadwalan CPU">
+        <p>Proses adalah program yang sedang dieksekusi dan berpindah antar-status <i>new</i>, <i>ready</i>, <i>running</i>, <i>waiting</i>, dan <i>terminated</i>. Karena jumlah proses jauh lebih banyak daripada jumlah core CPU, OS memakai penjadwal (scheduler) untuk menentukan proses yang berjalan. Penjadwalan yang baik menghasilkan utilisasi CPU dan throughput tinggi, serta turnaround time, waiting time, dan response time yang rendah. Algoritma klasik antara lain FCFS, SJF, Round Robin, dan Priority; Linux modern memakai EEVDF [B1], [3].</p>
+      </sub>
+      <sub judul="2.4 Manajemen Memori">
+        <p>Sistem operasi modern memakai memori virtual: setiap proses melihat ruang alamatnya sendiri yang dipetakan ke RAM fisik melalui paging, yaitu pembagian memori menjadi halaman berukuran tetap (umumnya 4 KB). Bila RAM penuh, halaman yang jarang dipakai dipindahkan ke swap di disk. Bila memori benar-benar habis, OS menghentikan proses tertentu: OOM killer di Linux, lmkd di Android, dan Jetsam di iOS [B1], [6], [9].</p>
+      </sub>
+      <sub judul="2.5 Sistem Berkas dan I/O">
+        <p>Sistem berkas mengatur cara data disimpan dan diambil dari media penyimpanan. Ext4 memakai <i>journaling</i> agar data tetap konsisten saat listrik padam, Btrfs mendukung <i>copy-on-write</i> dan snapshot, sedangkan XFS unggul pada throughput tinggi. Penjadwal I/O menentukan urutan permintaan baca/tulis ke disk [B2], [13].</p>
+      </sub>
+      <sub judul="2.6 Kinerja dan Optimasi Sistem Operasi">
+        <p>Kinerja OS diukur dengan metrik kuantitatif seperti utilisasi CPU, load average, penggunaan memori, throughput dan latensi disk, waktu boot, dan waktu respons aplikasi. Analisis dilakukan dengan <i>monitoring</i> (mengamati sistem saat dipakai) dan <i>benchmarking</i> (menjalankan beban uji standar lalu membandingkan hasilnya). Optimasi adalah penyesuaian konfigurasi OS, misalnya parameter kernel, layanan, desktop, dan manajemen daya, agar sumber daya terpakai lebih efisien tanpa mengorbankan stabilitas [B1].</p>
+      </sub>
+      <sub judul="2.7 Sistem Terdistribusi">
+        <p>Menurut Tanenbaum dan van Steen, sistem terdistribusi adalah kumpulan elemen komputasi otonom yang tampak bagi penggunanya sebagai satu sistem yang koheren [B3]. Tujuannya adalah berbagi sumber daya, transparansi distribusi, keterbukaan, dan skalabilitas. Contohnya cluster komputasi, sistem berkas jaringan (NFS), layanan cloud, dan orkestrasi kontainer (Kubernetes).</p>
+      </sub>
+      <sub judul="2.8 OS Desktop dan Mobile OS">
+        <p>OS desktop dirancang untuk perangkat dengan daya listrik tetap atau baterai besar, layar lebar, keyboard dan mouse, serta multitasking penuh. Mobile OS dirancang untuk perangkat genggam berbaterai terbatas dengan layar sentuh, sensor, dan konektivitas seluler, sehingga lebih ketat mengatur aplikasi latar belakang, energi, dan izin akses [B1], [7].</p>
+      </sub>
+      <sub judul="2.9 Riset Sistem Operasi">
+        <p>Riset OS adalah kajian ilmiah untuk memperbaiki desain dan implementasi sistem operasi, mencakup keamanan, efisiensi energi, penjadwalan, virtualisasi, sistem terdistribusi, dan dukungan perangkat keras baru. Hasil riset biasanya dipublikasikan di konferensi seperti USENIX OSDI, ACM SOSP, dan EuroSys, lalu sebagian diadopsi ke kernel Linux.</p>
+      </sub>
+    </laporan>
+  </bab>
+  <bab no="III" judul="Pembahasan" ikon="chart" deskripsi="Performa, optimasi, perbandingan mobile OS, dan tren riset">
+    <slide id="perf-kebutuhan" sub="3.1 Analisis Performa" padat="ya">
+      <judul>Kebutuhan sistem dan penjadwal EEVDF</judul>
+      <kolom>
+        <tabel>
+          <baris kepala="ya">
+            <sel>Komponen</sel>
+            <sel>Minimum</sel>
+            <sel>Direkomendasikan</sel>
+          </baris>
+          <baris>
+            <sel>RAM</sel>
+            <sel>2 GB</sel>
+            <sel>4 GB</sel>
+          </baris>
+          <baris>
+            <sel>Ruang disk</sel>
+            <sel>20 GB</sel>
+            <sel>100 GB</sel>
+          </baris>
+          <baris>
+            <sel>Resolusi layar</sel>
+            <sel>1024 x 768</sel>
+            <sel>1440 x 900</sel>
+          </baris>
+        </tabel>
+        <paragraf>Kebutuhan yang rendah membuat Mint cocok untuk menghidupkan kembali laptop lama. Performa ditentukan oleh empat lapisan: kernel, sistem berkas, init system (systemd), dan desktop environment.</paragraf>
+      </kolom>
+      <kolom>
+        <paragraf>Sejak kernel 6.6, Linux mengganti Completely Fair Scheduler (CFS) dengan EEVDF (Earliest Eligible Virtual Deadline First). Mint 22.3 (kernel 6.14) dan Mint 27 (kernel 7.0) sudah memakainya.</paragraf>
+        <poin>Setiap tugas punya nilai <b>lag</b>: positif berarti masih berhak atas waktu CPU, negatif berarti sudah melebihi jatah.</poin>
+        <poin>Dari tugas dengan lag ≥ 0, dipilih yang <b>virtual deadline</b>-nya paling awal.</poin>
+        <poin>Tugas pendek yang sensitif latensi (input, audio, animasi UI) cepat mendapat giliran, sehingga desktop tetap responsif saat ada proses berat.</poin>
+      </kolom>
+      <sumber>[20], [3]</sumber>
+    </slide>
+    <slide id="perf-memori" sub="3.1 Analisis Performa">
+      <judul>Memori, sistem berkas, dan boot</judul>
+      <poin>RAM kosong dipakai sebagai <b>page cache</b>, jadi RAM terlihat "penuh" itu normal dan mempercepat akses berkas.</poin>
+      <poin>
+        <kode>vm.swappiness</kode> rentang 0–200, default 60, mengatur seberapa agresif kernel memakai swap.</poin>
+      <poin>Sistem berkas default <b>ext4</b>; Btrfs dan XFS bisa dipilih saat instalasi manual.</poin>
+      <poin>
+        <b>systemd</b> menjalankan layanan secara paralel; analisis dengan <kode>systemd-analyze blame</kode>.</poin>
+      <tabel>
+        <baris kepala="ya">
+          <sel>Desktop</sel>
+          <sel>Karakter</sel>
+          <sel>Cocok untuk</sel>
+        </baris>
+        <baris>
+          <sel>Cinnamon</sel>
+          <sel>Paling lengkap, efek visual</sel>
+          <sel>RAM 4 GB ke atas</sel>
+        </baris>
+        <baris>
+          <sel>MATE</sel>
+          <sel>Klasik, seimbang</sel>
+          <sel>Perangkat menengah</sel>
+        </baris>
+        <baris>
+          <sel>Xfce</sel>
+          <sel>Paling ringan</sel>
+          <sel>Laptop lama, RAM 2–4 GB</sel>
+        </baris>
+      </tabel>
+      <sumber>[5]</sumber>
+    </slide>
+    <slide id="perf-penelitian" sub="3.1 Analisis Performa" padat="ya">
+      <judul>Hasil penelitian dan alat ukur</judul>
+      <kolom>
+        <kartu judul="Yusnanto dkk. (SENTRI, 2022)">Membandingkan Windows 10 dan Linux Mint pada waktu komputasi, penggunaan sumber daya, dan performa jaringan dengan NZXT CAM dan GNOME System Monitor. Kesimpulan: Linux Mint lebih unggul secara keseluruhan.</kartu>
+        <kartu judul="Jameson &amp; Ginting (JATI, 2026)">Menguji ext4, XFS, dan Btrfs pada AMD A4-5100, RAM 8 GB. XFS throughput tertinggi, Btrfs boot tercepat, ext4 paling seimbang. Kombinasi ext4 + ZRAM + Xfce memangkas waktu boot hingga 48%.</kartu>
+        <paragraf>Catatan: hasil benchmark sangat tergantung perangkat keras, versi, dan skenario uji, sehingga perlu diuji ulang di perangkat sendiri.</paragraf>
+      </kolom>
+      <kolom>
+        <tabel>
+          <baris kepala="ya">
+            <sel>Aspek</sel>
+            <sel>Metrik</sel>
+            <sel>Alat</sel>
+          </baris>
+          <baris>
+            <sel>CPU</sel>
+            <sel>Utilisasi, load average</sel>
+            <sel>htop, vmstat, System Monitor</sel>
+          </baris>
+          <baris>
+            <sel>Memori</sel>
+            <sel>RAM, cache, swap</sel>
+            <sel>free -h, /proc/meminfo</sel>
+          </baris>
+          <baris>
+            <sel>Disk</sel>
+            <sel>Throughput, IOPS, latensi</sel>
+            <sel>iostat, fio, hdparm -t</sel>
+          </baris>
+          <baris>
+            <sel>Boot</sel>
+            <sel>Waktu kernel + userspace</sel>
+            <sel>systemd-analyze</sel>
+          </baris>
+          <baris>
+            <sel>Tekanan</sel>
+            <sel>PSI</sel>
+            <sel>/proc/pressure/cpu, memory, io</sel>
+          </baris>
+          <baris>
+            <sel>Menyeluruh</sel>
+            <sel>Skor benchmark</sel>
+            <sel>Phoronix Test Suite, sysbench</sel>
+          </baris>
+        </tabel>
+        <kode>$ systemd-analyze
+$ systemd-analyze blame | head
+$ free -h
+$ cat /proc/pressure/memory</kode>
+      </kolom>
+      <sumber>[12], [13], [5]</sumber>
+    </slide>
+    <slide id="opt-kernel" sub="3.2 Optimasi &amp; Sistem Terdistribusi">
+      <judul>Optimasi kernel dan memori</judul>
+      <tabel>
+        <baris kepala="ya">
+          <sel>Teknik</sel>
+          <sel>Cara</sel>
+          <sel>Efek</sel>
+        </baris>
+        <baris>
+          <sel>Menurunkan swappiness</sel>
+          <sel>vm.swappiness=10 di /etc/sysctl.d/99-swappiness.conf</sel>
+          <sel>RAM dipakai lebih lama sebelum swap</sel>
+        </baris>
+        <baris>
+          <sel>zram / zswap</sel>
+          <sel>Paket zram-tools atau zswap.enabled=1</sel>
+          <sel>Memori dikompresi di RAM, akses disk berkurang</sel>
+        </baris>
+        <baris>
+          <sel>Kernel HWE</sel>
+          <sel>Update Manager, kernel 7.0</sel>
+          <sel>Driver dan perbaikan untuk perangkat baru</sel>
+        </baris>
+        <baris>
+          <sel>Penjadwal I/O</sel>
+          <sel>none/mq-deadline (SSD), BFQ (HDD)</sel>
+          <sel>Latensi disk lebih baik</sel>
+        </baris>
+        <baris>
+          <sel>TRIM SSD</sel>
+          <sel>fstrim.timer</sel>
+          <sel>Kecepatan tulis SSD terjaga</sel>
+        </baris>
+      </tabel>
+      <kode>$ sudo sysctl vm.swappiness=10
+$ echo "vm.swappiness=10" | sudo tee /etc/sysctl.d/99-swappiness.conf</kode>
+      <sumber>[5], [19], [21]</sumber>
+    </slide>
+    <slide id="opt-layanan" sub="3.2 Optimasi &amp; Sistem Terdistribusi">
+      <judul>Optimasi layanan, desktop, dan daya</judul>
+      <kartu judul="Startup dan layanan">Matikan aplikasi yang tidak perlu di Startup Applications; cari layanan lambat dengan systemd-analyze blame.</kartu>
+      <kartu judul="Desktop">Pakai Xfce/MATE di perangkat lama, atau kurangi efek visual Cinnamon.</kartu>
+      <kartu judul="Kebersihan sistem">Hapus paket dan kernel lama dengan apt autoremove; pakai Flatpak secukupnya.</kartu>
+      <kartu judul="Daya laptop">TLP atau power-profiles-daemon; Mint 27 menambah hibernate, hybrid sleep, suspend-then-hibernate.</kartu>
+      <kartu judul="Keandalan">Timeshift membuat snapshot sebelum tuning, sehingga perubahan bisa dibatalkan.</kartu>
+      <sumber>[16]</sumber>
+    </slide>
+    <slide id="dist-konsep" sub="3.2 Optimasi &amp; Sistem Terdistribusi" padat="ya">
+      <judul>Linux Mint dalam sistem terdistribusi</judul>
+      <kolom>
+        <tabel>
+          <baris kepala="ya">
+            <sel>Kebutuhan</sel>
+            <sel>Teknologi</sel>
+          </baris>
+          <baris>
+            <sel>Berbagi berkas</sel>
+            <sel>Samba (SMB), NFS</sel>
+          </baris>
+          <baris>
+            <sel>Transfer berkas LAN</sel>
+            <sel>Warpinator (peer-to-peer, bawaan Mint)</sel>
+          </baris>
+          <baris>
+            <sel>Akses jarak jauh</sel>
+            <sel>SSH, rsync, VNC/RDP</sel>
+          </baris>
+          <baris>
+            <sel>Kontainer</sel>
+            <sel>Docker, Podman</sel>
+          </baris>
+          <baris>
+            <sel>Orkestrasi</sel>
+            <sel>k3s (Kubernetes ringan)</sel>
+          </baris>
+          <baris>
+            <sel>Komputasi paralel</sel>
+            <sel>OpenMPI, cluster Beowulf</sel>
+          </baris>
+          <baris>
+            <sel>Penyimpanan terdistribusi</sel>
+            <sel>Ceph, GlusterFS</sel>
+          </baris>
+          <baris>
+            <sel>Sinkronisasi</sel>
+            <sel>Syncthing, Nextcloud</sel>
+          </baris>
+        </tabel>
+      </kolom>
+      <kolom>
+        <cluster>
+          <node peran="Master">Laptop Mint 1<br />k3s server / mpirun</node>
+          <node peran="Worker">Laptop Mint 2<br />k3s agent / MPI rank</node>
+          <node peran="Worker">Laptop Mint 3<br />k3s agent / MPI rank</node>
+        </cluster>
+        <kode>$ mpirun -np 6 --hostfile hosts ./hitung_pi
+$ curl -sfL https://get.k3s.io | sh -</kode>
+        <poin>
+          <b>Transparansi</b>: pengguna tidak perlu tahu proses berjalan di node mana.</poin>
+        <poin>
+          <b>Skalabilitas</b>: tambah node untuk menambah kapasitas.</poin>
+        <poin>
+          <b>Toleransi kesalahan</b>: replikasi dan orkestrasi menjaga layanan saat satu node mati.</poin>
+        <poin>
+          <b>Sinkronisasi waktu</b>: NTP (systemd-timesyncd) agar log antar-node konsisten.</poin>
+      </kolom>
+      <sumber>[10], B3</sumber>
+    </slide>
+    <slide id="mobile-tabel" sub="3.3 OS PC vs Mobile OS">
+      <judul>Perbandingan OS PC dan mobile OS</judul>
+      <tabel kecil="ya">
+        <baris kepala="ya">
+          <sel>Aspek</sel>
+          <sel>Linux Mint</sel>
+          <sel>Android</sel>
+          <sel>iOS</sel>
+          <sel>HarmonyOS NEXT</sel>
+        </baris>
+        <baris>
+          <sel>Kernel</sel>
+          <sel>Linux monolitik</sel>
+          <sel>Linux (GKI)</sel>
+          <sel>XNU hybrid</sel>
+          <sel>HongMeng microkernel</sel>
+        </baris>
+        <baris>
+          <sel>CPU</sel>
+          <sel>x86-64</sel>
+          <sel>ARM64</sel>
+          <sel>ARM64</sel>
+          <sel>ARM64</sel>
+        </baris>
+        <baris>
+          <sel>Lapisan aplikasi</sel>
+          <sel>GTK/Qt, X11/Wayland</sel>
+          <sel>ART, Java/Kotlin</sel>
+          <sel>Swift, SwiftUI</sel>
+          <sel>ArkTS, ArkUI</sel>
+        </baris>
+        <baris>
+          <sel>Multitasking</sel>
+          <sel>Penuh</sel>
+          <sel>Terbatas</sel>
+          <sel>Sangat terbatas</sel>
+          <sel>Terbatas</sel>
+        </baris>
+        <baris>
+          <sel>Memori habis</sel>
+          <sel>Swap, OOM killer</sel>
+          <sel>lmkd (PSI)</sel>
+          <sel>Jetsam</sel>
+          <sel>Aplikasi latar dihentikan</sel>
+        </baris>
+        <baris>
+          <sel>Aplikasi</sel>
+          <sel>APT, Flatpak, bebas</sel>
+          <sel>Play Store, APK</sel>
+          <sel>App Store</sel>
+          <sel>AppGallery, tanpa APK</sel>
+        </baris>
+        <baris>
+          <sel>Root</sel>
+          <sel>Ya (sudo)</sel>
+          <sel>Tidak resmi</sel>
+          <sel>Tidak</sel>
+          <sel>Tidak</sel>
+        </baris>
+        <baris>
+          <sel>Keamanan</sel>
+          <sel>Izin Unix, AppArmor</sel>
+          <sel>Sandbox, SELinux</sel>
+          <sel>Sandbox, code signing, Secure Enclave</sel>
+          <sel>Sandbox, layanan terisolasi</sel>
+        </baris>
+        <baris>
+          <sel>Lisensi</sel>
+          <sel>Open source</sel>
+          <sel>AOSP terbuka</sel>
+          <sel>Tertutup</sel>
+          <sel>OpenHarmony terbuka, NEXT tertutup</sel>
+        </baris>
+      </tabel>
+      <sumber>[6], [7], [8], [9], [22]</sumber>
+    </slide>
+    <slide id="mobile-kunci" sub="3.3 OS PC vs Mobile OS">
+      <judul>Perbedaan kunci</judul>
+      <kartu judul="Kernel">Android memakai Linux plus Binder, ART, dan HAL. iOS memakai XNU (Mach + BSD). HarmonyOS NEXT (rilis 22 Okt 2024) memakai HongMeng tanpa kode AOSP, jadi APK tidak bisa langsung dijalankan.</kartu>
+      <kartu judul="Memori">Di Mint aplikasi tetap hidup dan memakai swap. Android lmkd menghentikan proses dengan skor oom_adj tinggi lebih dulu; iOS memakai Jetsam.</kartu>
+      <kartu judul="Keamanan">Mobile OS menganggap aplikasi tidak tepercaya: sandbox dan izin runtime. Mint memberi kendali penuh lewat sudo.</kartu>
+      <kartu judul="Ekosistem">HarmonyOS punya distributed soft bus, sekitar 5% pasar smartphone global (Q1 2025). Mint memakai Warpinator, GSConnect, Syncthing.</kartu>
+      <paragraf>Desktop dan mobile makin mirip (layar sentuh dan gesture di Cinnamon, mode desktop di Android/iPadOS), tetapi tingkat kendali pengguna dan pengelolaan aplikasi latar belakang tetap berbeda.</paragraf>
+      <sumber>[6], [7], [8], [9], [22]</sumber>
+    </slide>
+    <slide id="tren-1" sub="3.4 Tren Riset OS" padat="ya">
+      <judul>Tren riset sistem operasi</judul>
+      <kartu judul="Rust di kernel Linux">Maintainers Summit Desember 2025 menyatakan status eksperimental Rust selesai; DRM diperkirakan mewajibkan driver baru dalam Rust sekitar setahun kemudian.</kartu>
+      <kartu judul="eBPF">Program kecil terverifikasi berjalan di kernel tanpa reboot, untuk observability, jaringan, dan keamanan (bpftrace).</kartu>
+      <kartu judul="sched_ext">Sejak kernel 6.12, penjadwal CPU bisa ditulis sebagai program BPF; bila gagal, kernel kembali ke penjadwal default.</kartu>
+      <kartu judul="Microkernel">HongMeng, seL4, dan Zircon memperkecil bagian kernel yang rawan.</kartu>
+      <kartu judul="Immutable OS">Fedora Silverblue, Ubuntu Core: sistem inti hanya-baca dan update atomik; Mint memakai snapshot Timeshift.</kartu>
+      <kartu judul="Wayland">Sesi Wayland Cinnamon tidak lagi eksperimental di Mint 27.</kartu>
+      <kartu judul="OS untuk agen AI">Paper AIOS (Mei dkk., arXiv 2403.16971) mengusulkan kernel yang menjadwalkan dan mengelola memori agen LLM; eksekusi hingga 2,1x lebih cepat.</kartu>
+      <kartu judul="OS lintas perangkat">Distributed soft bus HarmonyOS dan Kubernetes di edge.</kartu>
+      <kartu judul="Confidential computing">Data diproses di enclave perangkat keras (AMD SEV, Intel TDX).</kartu>
+      <kartu judul="CPU heterogen dan RISC-V">Penjadwal sadar core performa/efisiensi; Rust-for-Linux mendukung x86, Arm, LoongArch, RISC-V.</kartu>
+      <poin>Pesan utama: keamanan memori, kernel yang bisa diprogram, keandalan, AI sebagai beban kerja utama, dan batas desktop-mobile yang makin kabur.</poin>
+      <sumber>[3], [4], [11], [15], [16], [14], [22]</sumber>
+    </slide>
+    <laporan>
+      <sub judul="3.1 Analisis Performa Sistem Operasi Linux Mint">
+        <p>Performa Linux Mint ditentukan oleh empat lapisan yang saling bergantung: kernel (penjadwal CPU, memori, I/O), sistem berkas, init system (systemd), dan desktop environment.</p>
+        <p>
+          <b>Kebutuhan sistem.</b> Linux Mint dapat berjalan dengan RAM minimum 2 GB dan disk 20 GB, sedangkan yang direkomendasikan adalah RAM 4 GB dan disk 100 GB [20]. Kebutuhan yang rendah ini membuat Mint sering dipakai untuk menghidupkan kembali laptop lama.</p>
+        <p>
+          <b>Manajemen proses.</b> Kernel 6.14 (Mint 22.3) dan kernel 7.0 (Mint 27) memakai penjadwal EEVDF (Earliest Eligible Virtual Deadline First) yang menggantikan CFS sejak kernel 6.6. Setiap tugas memiliki nilai <i>lag</i>, yaitu selisih antara jatah CPU yang seharusnya dan yang sudah diterima. Dari tugas yang lag-nya ≥ 0, penjadwal memilih tugas dengan <i>virtual deadline</i> paling awal, sehingga tugas pendek yang sensitif latensi seperti input, audio, dan animasi antarmuka segera mendapat giliran [3].</p>
+        <p>
+          <b>Manajemen memori.</b> Linux memakai RAM kosong sebagai <i>page cache</i> untuk mempercepat akses berkas, sehingga RAM yang terlihat "penuh" bukan berarti kehabisan memori. Parameter <code>vm.swappiness</code> (rentang 0–200, default 60) mengatur seberapa agresif kernel memakai swap [5].</p>
+        <p>
+          <b>Sistem berkas dan boot.</b> Mint memakai ext4 secara default. Penelitian Jameson dan Ginting (2026) pada AMD A4-5100 dengan RAM 8 GB menemukan bahwa XFS memiliki throughput tertinggi, Btrfs boot paling cepat, ext4 paling seimbang, dan kombinasi ext4 + ZRAM + Xfce memangkas waktu boot hingga 48% [13]. Systemd menjalankan layanan secara paralel dan waktu boot dapat dianalisis dengan <code>systemd-analyze blame</code>.</p>
+        <p>
+          <b>Hasil penelitian perbandingan.</b> Yusnanto, Wahyudiono, dan Wicaksono (2022) membandingkan Windows 10 dan Linux Mint pada waktu komputasi, penggunaan sumber daya, dan performa jaringan, dan menyimpulkan Linux Mint lebih unggul secara keseluruhan [12]. Hasil benchmark tetap bergantung pada perangkat keras dan skenario uji.</p>
+        <tabel>
+          <baris kepala="ya">
+            <sel>Aspek</sel>
+            <sel>Metrik</sel>
+            <sel>Alat di Linux Mint</sel>
+          </baris>
+          <baris>
+            <sel>CPU</sel>
+            <sel>Utilisasi, load average</sel>
+            <sel>htop, vmstat</sel>
+          </baris>
+          <baris>
+            <sel>Memori</sel>
+            <sel>RAM, cache, swap</sel>
+            <sel>free -h, /proc/meminfo</sel>
+          </baris>
+          <baris>
+            <sel>Disk</sel>
+            <sel>Throughput, latensi</sel>
+            <sel>iostat, fio</sel>
+          </baris>
+          <baris>
+            <sel>Boot</sel>
+            <sel>Waktu kernel + userspace</sel>
+            <sel>systemd-analyze</sel>
+          </baris>
+          <baris>
+            <sel>Tekanan sumber daya</sel>
+            <sel>PSI</sel>
+            <sel>/proc/pressure/</sel>
+          </baris>
+          <baris>
+            <sel>Menyeluruh</sel>
+            <sel>Skor benchmark</sel>
+            <sel>Phoronix Test Suite, sysbench</sel>
+          </baris>
+        </tabel>
+      </sub>
+      <sub judul="3.2 Optimasi OS dan Sistem Terdistribusi pada Linux Mint">
+        <p>
+          <b>Kernel dan memori.</b> Menurunkan <code>vm.swappiness</code> menjadi 10 (disimpan di <code>/etc/sysctl.d/99-swappiness.conf</code>) membuat data lebih lama berada di RAM. Mengaktifkan zram atau zswap mengompresi memori di RAM sehingga akses swap ke disk berkurang. Kernel HWE (7.0) memberi dukungan driver untuk perangkat baru, dan penjadwal I/O dipilih sesuai jenis disk: <code>none</code>/<code>mq-deadline</code> untuk SSD/NVMe dan BFQ untuk HDD [5], [19], [21].</p>
+        <p>
+          <b>Layanan dan desktop.</b> Aplikasi startup yang tidak perlu dimatikan, layanan lambat diperiksa dengan <code>systemd-analyze blame</code>, perangkat lama memakai Xfce atau MATE, serta paket dan kernel lama dibersihkan dengan <code>apt autoremove</code>.</p>
+        <p>
+          <b>Daya dan keandalan.</b> TLP atau power-profiles-daemon mengatur frekuensi CPU dan perangkat agar baterai lebih awet. Mint 27 menambah pilihan hibernate, hybrid sleep, dan suspend-then-hibernate [16]. Timeshift membuat snapshot sebelum tuning sehingga perubahan dapat dibatalkan.</p>
+        <p>
+          <b>Sistem terdistribusi.</b> Karena memakai kernel dan paket yang sama dengan Ubuntu LTS server, Linux Mint mudah menjadi bagian sistem terdistribusi [B3]:</p>
+        <tabel>
+          <baris kepala="ya">
+            <sel>Kebutuhan</sel>
+            <sel>Teknologi</sel>
+          </baris>
+          <baris>
+            <sel>Berbagi berkas</sel>
+            <sel>Samba (SMB), NFS</sel>
+          </baris>
+          <baris>
+            <sel>Transfer berkas LAN</sel>
+            <sel>Warpinator (peer-to-peer, bawaan Mint)</sel>
+          </baris>
+          <baris>
+            <sel>Akses jarak jauh</sel>
+            <sel>SSH, rsync</sel>
+          </baris>
+          <baris>
+            <sel>Kontainer dan orkestrasi</sel>
+            <sel>Docker, Podman, k3s [10]</sel>
+          </baris>
+          <baris>
+            <sel>Komputasi paralel</sel>
+            <sel>OpenMPI</sel>
+          </baris>
+          <baris>
+            <sel>Penyimpanan terdistribusi</sel>
+            <sel>Ceph, GlusterFS</sel>
+          </baris>
+          <baris>
+            <sel>Sinkronisasi</sel>
+            <sel>Syncthing, Nextcloud</sel>
+          </baris>
+        </tabel>
+        <p>Contoh penerapan: dua atau tiga laptop Mint dihubungkan lewat SSH, lalu menjalankan <code>mpirun</code> yang membagi satu perhitungan ke semua laptop, atau membentuk cluster k3s berisi satu master dan dua worker. Contoh ini memperlihatkan prinsip transparansi, skalabilitas, toleransi kesalahan, dan sinkronisasi waktu melalui NTP.</p>
+      </sub>
+      <sub judul="3.3 Perbedaan OS Laptop/PC dengan Mobile OS">
+        <p>Perbedaan mendasar terletak pada tujuan desain: Linux Mint mengutamakan fleksibilitas dan kendali penuh pengguna, sedangkan mobile OS mengutamakan hemat baterai, keamanan berlapis, dan pengelolaan aplikasi yang ketat.</p>
+        <tabel>
+          <baris kepala="ya">
+            <sel>Aspek</sel>
+            <sel>Linux Mint</sel>
+            <sel>Android</sel>
+            <sel>iOS</sel>
+            <sel>HarmonyOS NEXT</sel>
+          </baris>
+          <baris>
+            <sel>Kernel</sel>
+            <sel>Linux monolitik</sel>
+            <sel>Linux (GKI)</sel>
+            <sel>XNU hybrid</sel>
+            <sel>HongMeng microkernel</sel>
+          </baris>
+          <baris>
+            <sel>Lapisan aplikasi</sel>
+            <sel>GTK/Qt, X11/Wayland</sel>
+            <sel>ART, Java/Kotlin</sel>
+            <sel>Swift, SwiftUI</sel>
+            <sel>ArkTS, ArkUI</sel>
+          </baris>
+          <baris>
+            <sel>Multitasking</sel>
+            <sel>Penuh</sel>
+            <sel>Terbatas</sel>
+            <sel>Sangat terbatas</sel>
+            <sel>Terbatas</sel>
+          </baris>
+          <baris>
+            <sel>Saat memori habis</sel>
+            <sel>Swap, OOM killer</sel>
+            <sel>lmkd (PSI)</sel>
+            <sel>Jetsam</sel>
+            <sel>Aplikasi latar dihentikan</sel>
+          </baris>
+          <baris>
+            <sel>Instalasi aplikasi</sel>
+            <sel>APT, Flatpak</sel>
+            <sel>Play Store, APK</sel>
+            <sel>App Store</sel>
+            <sel>AppGallery, tanpa APK</sel>
+          </baris>
+          <baris>
+            <sel>Keamanan</sel>
+            <sel>Izin Unix, AppArmor</sel>
+            <sel>Sandbox, SELinux</sel>
+            <sel>Sandbox, code signing, Secure Enclave</sel>
+            <sel>Sandbox</sel>
+          </baris>
+          <baris>
+            <sel>Lisensi</sel>
+            <sel>Open source</sel>
+            <sel>AOSP terbuka</sel>
+            <sel>Tertutup</sel>
+            <sel>OpenHarmony terbuka, NEXT tertutup</sel>
+          </baris>
+        </tabel>
+        <p>
+          <b>Kernel.</b> Android memakai kernel Linux yang ditambah Binder, ART, dan HAL [7]. iOS memakai XNU yang menggabungkan Mach dan BSD [8]. HarmonyOS NEXT, diluncurkan resmi 22 Oktober 2024, memakai HongMeng microkernel tanpa kode AOSP sehingga APK tidak dapat dijalankan langsung [22].</p>
+        <p>
+          <b>Memori.</b> Di Mint, aplikasi tetap hidup dan memakai swap ketika RAM penuh. Di Android, daemon lmkd memantau tekanan memori melalui PSI dan menghentikan proses dengan skor <code>oom_adj</code> tinggi lebih dulu [6]; iOS melakukan hal serupa melalui Jetsam [9].</p>
+        <p>
+          <b>Keamanan dan ekosistem.</b> Mobile OS menganggap setiap aplikasi tidak tepercaya sehingga menjalankannya dalam sandbox dengan izin runtime, sedangkan Mint memberi kendali penuh lewat <code>sudo</code>. HarmonyOS menonjolkan "distributed soft bus" untuk berpindah antarperangkat dan memiliki sekitar 5% pangsa pasar smartphone global pada Q1 2025 [22].</p>
+        <p>Desktop dan mobile kini saling mendekat (layar sentuh dan gesture di Cinnamon, mode desktop di Android dan iPadOS), tetapi perbedaan tingkat kendali pengguna dan pengelolaan aplikasi latar belakang tetap ada.</p>
+      </sub>
+      <sub judul="3.4 Tren Riset Sistem Operasi di Masa Depan">
+        <p>
+          <b>Keamanan memori.</b> Pada Maintainers Summit Desember 2025, status "eksperimental" Rust di kernel Linux dinyatakan selesai, dan subsistem DRM diperkirakan akan mewajibkan driver baru ditulis dalam Rust sekitar setahun kemudian [15]. Microkernel seperti HongMeng, seL4, dan Zircon juga memperkecil bagian kernel yang rawan.</p>
+        <p>
+          <b>Kernel yang dapat diprogram.</b> eBPF memungkinkan program kecil yang terverifikasi berjalan di dalam kernel tanpa reboot untuk pemantauan, jaringan, dan keamanan [11]. Sejak kernel 6.12, sched_ext memungkinkan penjadwal CPU ditulis sebagai program BPF, dan kernel otomatis kembali ke penjadwal default bila penjadwal itu gagal [4].</p>
+        <p>
+          <b>Keandalan.</b> Immutable OS (Fedora Silverblue, Ubuntu Core) membuat sistem inti hanya-baca dengan update atomik; Mint mendekatinya melalui snapshot Timeshift. Peralihan ke Wayland, yang stabil di Cinnamon pada Mint 27, meningkatkan keamanan tampilan [16].</p>
+        <p>
+          <b>OS untuk AI.</b> Paper AIOS mengusulkan kernel yang menjadwalkan dan mengelola memori bagi agen berbasis LLM, dengan eksekusi hingga 2,1 kali lebih cepat [14].</p>
+        <p>
+          <b>Lintas perangkat dan perangkat keras baru.</b> Distributed soft bus HarmonyOS dan Kubernetes di edge menunjukkan arah OS terdistribusi; confidential computing (AMD SEV, Intel TDX) melindungi data yang sedang diproses; CPU hybrid dan RISC-V menuntut penjadwal yang lebih cerdas [15], [22].</p>
+      </sub>
+    </laporan>
+  </bab>
+  <bab no="IV" judul="Kesimpulan" ikon="check" deskripsi="Rangkuman temuan dan saran">
+    <slide id="kesimpulan">
+      <judul>Kesimpulan</judul>
+      <poin>Linux Mint adalah distribusi Linux berbasis Ubuntu LTS dengan kernel monolitik modular, ringan (minimum RAM 2 GB) untuk perangkat baru maupun lama.</poin>
+      <poin>Performa didukung EEVDF, page cache, ext4, dan boot paralel systemd; penelitian menunjukkan Mint lebih unggul dari Windows 10 dalam penggunaan sumber daya.</poin>
+      <poin>Optimasi lewat parameter kernel, layanan, dan daya, dengan Timeshift sebagai pengaman; Mint siap menjadi node sistem terdistribusi (Samba/NFS, SSH, Docker, k3s, MPI).</poin>
+      <poin>Dibanding mobile OS, Mint memberi kendali penuh kepada pengguna; Android, iOS, dan HarmonyOS lebih ketat mengatur memori, energi, dan izin.</poin>
+      <poin>Tren riset OS: keamanan memori, kernel yang bisa diprogram, sistem immutable, OS untuk AI, dan OS lintas perangkat; sebagian sudah hadir di Mint lewat kernel terbaru.</poin>
+    </slide>
+    <laporan>
+      <sub judul="4.1 Kesimpulan">
+        <poin>Linux Mint adalah distribusi Linux berbasis Ubuntu LTS dengan kernel monolitik modular yang ringan (minimum RAM 2 GB), sehingga dapat dipakai di perangkat baru maupun lama.</poin>
+        <poin>Performa Linux Mint didukung oleh penjadwal EEVDF, page cache, sistem berkas ext4, dan boot paralel systemd. Penelitian menunjukkan Mint lebih unggul dari Windows 10 dalam penggunaan sumber daya, dan konfigurasi ext4 + ZRAM + Xfce memangkas waktu boot hingga 48%.</poin>
+        <poin>Optimasi dapat dilakukan melalui parameter kernel, layanan, desktop, dan manajemen daya, dengan Timeshift sebagai pengaman. Linux Mint siap menjadi bagian sistem terdistribusi melalui Samba/NFS, SSH, Docker, k3s, dan MPI.</poin>
+        <poin>Dibanding mobile OS, Linux Mint memberi kendali penuh kepada pengguna dan multitasking bebas, sedangkan Android, iOS, dan HarmonyOS lebih ketat mengatur memori, energi, dan izin aplikasi.</poin>
+        <poin>Tren riset OS mengarah ke keamanan memori (Rust, microkernel), kernel yang dapat diprogram (eBPF, sched_ext), sistem immutable, OS untuk beban kerja AI, dan OS lintas perangkat. Sebagian tren ini sudah hadir di Linux Mint melalui kernel terbaru.</poin>
+      </sub>
+      <sub judul="4.2 Saran">
+        <poin>Lakukan pengujian performa sendiri (misalnya dengan Phoronix Test Suite) pada perangkat yang sama untuk Linux Mint dan OS pembanding.</poin>
+        <poin>Uji coba cluster kecil dengan k3s atau OpenMPI untuk membuktikan konsep sistem terdistribusi secara langsung.</poin>
+      </sub>
+    </laporan>
+  </bab>
+  <daftarpustaka>
+    <kelompok judul="Buku">
+      <ref no="B1">Silberschatz, A., Galvin, P. B., &amp; Gagne, G. (2018). <i>Operating System Concepts</i> (10th ed.). Hoboken, NJ: Wiley.</ref>
+      <ref no="B2">Tanenbaum, A. S., &amp; Bos, H. (2014). <i>Modern Operating Systems</i> (4th ed.). Boston: Pearson.</ref>
+      <ref no="B3">Tanenbaum, A. S., &amp; van Steen, M. (2023). <i>Distributed Systems</i> (4th ed.). distributed-systems.net.</ref>
+    </kelompok>
+    <kelompok judul="Jurnal dan Paper">
+      <ref no="12" url="https://ejournal.nusantaraglobal.ac.id/index.php/sentri/article/view/210">Yusnanto, T., Wahyudiono, S., &amp; Wicaksono, H. A. (2022). Analisa Kinerja Sistem Operasi Windows 10 dengan Linux Mint Menggunakan Aplikasi ZXT CAM, GNOME System Monitor. <i>SENTRI: Jurnal Riset Ilmiah, 1</i>(2), 288–296.</ref>
+      <ref no="13" url="https://ejournal.itn.ac.id/jati/article/view/16802">Jameson, R., &amp; Ginting, J. A. (2026). Analisis Kinerja Sistem Berkas Linux pada Lingkungan Desktop dengan Sumber Daya Terbatas. <i>JATI (Jurnal Mahasiswa Teknik Informatika), 10</i>(1), 685–690.</ref>
+      <ref no="14" url="https://arxiv.org/abs/2403.16971v4">Mei, K., Zhu, X., Xu, W., Hua, W., Jin, M., Li, Z., Xu, S., Ye, R., Ge, Y., &amp; Zhang, Y. (2025). AIOS: LLM Agent Operating System. <i>arXiv:2403.16971</i>.</ref>
+    </kelompok>
+    <kelompok judul="Dokumentasi Resmi">
+      <ref no="1" url="https://linuxmint.com/rel_zena_whatsnew.php">Linux Mint. (2026). <i>New features in Linux Mint 22.3 "Zena"</i>.</ref>
+      <ref no="2" url="https://www.linuxmint.com/">Linux Mint. (2026). <i>Linux Mint 27 "Adrien" BETA release</i>.</ref>
+      <ref no="23" url="https://linuxmint.com/about.php">Linux Mint. (t.t.). <i>About Linux Mint</i>.</ref>
+      <ref no="3" url="https://docs.kernel.org/scheduler/sched-eevdf.html">The Linux Kernel Documentation. (t.t.). <i>EEVDF Scheduler</i>.</ref>
+      <ref no="4" url="https://docs.kernel.org/6.12/scheduler/sched-ext.html">The Linux Kernel Documentation. (2024). <i>Extensible Scheduler Class</i>.</ref>
+      <ref no="5" url="https://docs.kernel.org/admin-guide/sysctl/vm.html">The Linux Kernel Documentation. (t.t.). <i>Documentation for /proc/sys/vm/</i>.</ref>
+      <ref no="6" url="https://source.android.com/docs/core/perf/lmkd">Android Open Source Project. (t.t.). <i>Low memory killer daemon (lmkd)</i>.</ref>
+      <ref no="7" url="https://developer.android.com/guide/platform">Android Developers. (t.t.). <i>Platform architecture</i>.</ref>
+      <ref no="8" url="https://support.apple.com/guide/security/toc">Apple Inc. (t.t.). <i>Apple Platform Security</i>.</ref>
+      <ref no="9" url="https://developer.apple.com/documentation/xcode/reducing-your-app-s-memory-use">Apple Inc. (t.t.). <i>Reducing your app's memory use</i>.</ref>
+      <ref no="10" url="https://docs.k3s.io/installation/requirements">K3s Project. (t.t.). <i>Installation requirements</i>.</ref>
+      <ref no="11" url="https://ebpf.io/what-is-ebpf/">eBPF Foundation. (t.t.). <i>What is eBPF?</i>
+      </ref>
+    </kelompok>
+    <kelompok judul="Artikel Teknis dan Berita">
+      <ref no="15" url="https://lwn.net/Articles/1050174/">LWN.net. (2025, 13 Desember). Laporan Maintainers Summit 2025: berakhirnya status eksperimental Rust di kernel.</ref>
+      <ref no="16" url="https://linuxiac.com/?p=223940">linuxiac. (2026, 27 November). Linux Mint 27 Beta Now Available With Ubuntu 26.04 LTS Base.</ref>
+      <ref no="17" url="https://itsfoss.com/news/linux-mint-27-announced/">It's FOSS. (2026, 14 Oktober). Linux Mint 23 is No More. A New Release Takes its Place.</ref>
+      <ref no="18" url="https://www.omgubuntu.co.uk/2026/04/linux-mint-next-release-christmas-2026">OMG! Ubuntu. (2026, April). Rencana rilis Linux Mint berikutnya pada Natal 2026.</ref>
+      <ref no="19" url="https://www.linuxtoday.com/blog/linux-mint-22-3-gets-new-hwe-isos-powered-by-linux-kernel-7-0/">Linux Today. (2026, 21 September). Linux Mint 22.3 Gets New HWE ISOs Powered by Linux Kernel 7.0.</ref>
+      <ref no="20" url="https://linuxconfig.org/linux-mint-system-requirements">LinuxConfig. (t.t.). Linux Mint System Requirements.</ref>
+      <ref no="21" url="https://easylinuxtipsproject.blogspot.com/p/swappiness.html">Easy Linux Tips Project. (t.t.). Swappiness dan zswap untuk Linux Mint.</ref>
+      <ref no="22" url="https://en.wikipedia.org/wiki/HarmonyOS_NEXT">Wikipedia. (t.t.). HarmonyOS NEXT.</ref>
+      <ref no="24" url="https://en.wikipedia.org/wiki/Linux_Mint">Wikipedia. (t.t.). Linux Mint.</ref>
+    </kelompok>
+  </daftarpustaka>
+</presentasi>
