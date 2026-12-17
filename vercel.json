@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/data/(.*).xml", "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }] }
+  ]
+}

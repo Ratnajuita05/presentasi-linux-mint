@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Sistem Operasi Linux Mint</title>
+<meta name="claude:search" content="Presentasi web beranimasi tentang sistem operasi Linux Mint yang isinya dibaca dari berkas XML, dengan panel foto kampus dan logo ITSB serta animasi transisi yang berganti-ganti tiap slide (pesawat kertas, roket, tirai, mozaik, kubus 3D, dan lainnya). Pengguna menggeser slide dengan tombol panah atau beralih ke mode laporan lengkap dengan daftar isi dan daftar pustaka. Bernuansa hijau mint dengan kartu putih, tabel, dan diagram.">
+<meta name="description" content="Presentasi web berbasis XML: Analisis Sistem Operasi Linux Mint. Ratna Juita (51250080), Institut Teknologi Sains Bandung.">
+<link rel="icon" href="assets/img/mint-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-presentasi">
+
+<div id="viewport">
+  <div id="stage">
+    <div class="latar" aria-hidden="true"></div>
+    <aside class="rel" aria-hidden="true">
+      <div class="rel-foto"></div>
+      <div class="rel-logo"><img src="assets/img/logo-itsb.png" alt=""></div>
+      <div class="rel-bab mono" id="rel-bab"><small>BAB</small><b>I</b></div>
+      <div class="rel-teks mono">INSTITUT TEKNOLOGI SAINS BANDUNG</div>
+      <img class="rel-mint" src="assets/img/mint-logo.png" alt="">
+    </aside>
+    <div id="dek"></div>
+    <div class="hud" id="hud">
+      <div class="hud-kiri">
+        <i class="hud-titik"></i>
+        <span>Sistem Operasi · Linux Mint</span>
+      </div>
+      <div class="hud-kanan mono"><b id="hud-no">01 / 01</b></div>
+    </div>
+    <div class="progres"><i id="isi-progres"></i></div>
+    <!-- Lapisan animasi transisi (dipilih bergantian setiap pindah slide) -->
+    <div class="terbang" id="terbang" aria-hidden="true">
+      <div class="terbang-panel"><div class="panel-logo"><img src="assets/img/logo-itsb.png" alt=""><i></i><img src="assets/img/mint-logo.png" alt=""></div></div>
+      <div class="lintasan">
+        <svg class="jejak" viewBox="0 0 1600 900" preserveAspectRatio="none">
+          <defs><mask id="jejak-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2000" height="1300"><path class="jejak-gambar" d="M -140 700 C 300 900, 560 160, 900 360 S 1420 560, 1780 120" pathLength="1"/></mask></defs>
+          <path class="jejak-titik" d="M -140 700 C 300 900, 560 160, 900 360 S 1420 560, 1780 120" mask="url(#jejak-mask)"/>
+        </svg>
+        <div class="pesawat"><svg viewBox="0 0 64 64"><path d="M2 30 L62 6 L22 36 Z" fill="#ffffff"/><path d="M22 36 L62 6 L30 58 Z" fill="#dcefd2"/><path d="M22 36 L30 58 L34 45 Z" fill="#9fcf86"/></svg></div>
+      </div>
+    <div class="fx-tirai" id="fx-tirai" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><div class="fx-logo"><img src="assets/img/logo-itsb.png" alt=""></div></div>
+    <div class="fx-mozaik" id="fx-mozaik" aria-hidden="true"><div class="fx-logo"><img src="assets/img/mint-logo.png" alt=""></div></div>
+    <div class="fx-roket" id="fx-roket" aria-hidden="true">
+      <div class="roket-panel"><div class="fx-logo"><img src="assets/img/logo-itsb.png" alt=""></div></div>
+      <div class="roket-jalur"><div class="roket"><div class="roket-asap"></div><div class="roket-api"></div>
+        <svg viewBox="0 0 60 120"><path d="M30 2 C48 22 50 52 46 82 L14 82 C10 52 12 22 30 2 Z" fill="#ffffff"/><circle cx="30" cy="42" r="9" fill="#4d9a2a" stroke="#1d3a1b" stroke-width="3"/><path d="M14 64 L2 92 L14 86 Z M46 64 L58 92 L46 86 Z" fill="#87cf3e"/><path d="M20 82 L40 82 L36 92 L24 92 Z" fill="#1d3a1b"/></svg>
+      </div></div>
+    </div>
+    <div class="fx-pintu" id="fx-pintu" aria-hidden="true"><i class="daun kiri"></i><i class="daun kanan"></i><div class="fx-logo pintu-logo"><img src="assets/img/logo-itsb.png" alt=""><span></span><img src="assets/img/mint-logo.png" alt=""></div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="kontrol" id="kontrol" aria-label="Kontrol presentasi">
+  <button type="button" id="sebelum" aria-label="Slide sebelumnya">&#8592;</button>
+  <div class="nomor mono" id="nomor" role="group" aria-label="Nomor slide"></div>
+  <button type="button" id="berikut" aria-label="Slide berikutnya">&#8594;</button>
+  <span class="sekat"></span>
+  <button type="button" id="tombol-menu" aria-label="Daftar slide" title="Daftar slide (M)">&#9776;</button>
+  <button type="button" data-mode="laporan" class="teks mode-btn" title="Mode laporan (L)">Laporan</button>
+  <button type="button" id="tombol-layar" aria-label="Layar penuh" title="Layar penuh (F)">&#x26F6;</button>
+</nav>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-panel">
+    <div class="menu-kepala"><b>Daftar slide</b><button type="button" id="tutup-menu" aria-label="Tutup">&#10005;</button></div>
+    <ol id="menu-daftar"></ol>
+  </div>
+</div>
+
+<div id="laporan" hidden>
+  <header class="lap-bar">
+    <div class="hud-kiri"><img src="assets/img/logo-itsb.png" alt="Logo ITSB"><span>Laporan · Analisis Sistem Operasi Linux Mint</span></div>
+    <button type="button" data-mode="presentasi" class="mode-btn">Kembali ke presentasi</button>
+  </header>
+  <div class="lap-isi" id="lap-isi"></div>
+</div>
+
+<noscript><p class="galat">Aktifkan JavaScript untuk melihat presentasi.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
