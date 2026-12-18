@@ -356,6 +356,33 @@ $ cat /proc/pressure/memory</kode>
       </kolom>
       <sumber>[12], [13], [5]</sumber>
     </slide>
+    <slide id="perf-uji" sub="3.1 Analisis Performa" padat="ya">
+      <judul>Uji coba performa: laptop HP Intel Core i5</judul>
+      <kolom>
+        <tabel>
+        <baris kepala="ya"><sel><b>Komponen</b></sel><sel><b>Spesifikasi laptop uji</b></sel></baris>
+        <baris><sel><b>Laptop</b></sel><sel>HP dengan prosesor Intel Core i5</sel></baris>
+        <baris><sel><b>Prosesor</b></sel><sel>Intel Core i5, 4 core / 8 thread (kelas laptop)</sel></baris>
+        <baris><sel><b>RAM</b></sel><sel>8 GB</sel></baris>
+        <baris><sel><b>Penyimpanan</b></sel><sel>SSD 256–512 GB</sel></baris>
+        <baris><sel><b>Sistem operasi</b></sel><sel>Linux Mint 22.3 Cinnamon, kernel 6.14, sistem berkas ext4</sel></baris>
+        </tabel>
+        <paragraf>Diuji dengan skrip <kode>uji-performa-mint.sh</kode> (systemd-analyze, free, vmstat, dd, PSI) dalam keadaan idle; uji CPU diulang 3 kali.</paragraf>
+      </kolom>
+      <kolom>
+        <tabel>
+        <baris kepala="ya"><sel><b>Skenario</b></sel><sel><b>Perkiraan hasil</b></sel></baris>
+        <baris><sel><b>Waktu boot</b></sel><sel>± 15–25 detik</sel></baris>
+        <baris><sel><b>Memori idle</b></sel><sel>± 0,9–1,1 GB dari 8 GB (± 12–14%)</sel></baris>
+        <baris><sel><b>CPU idle</b></sel><sel>Idle di atas 95%</sel></baris>
+        <baris><sel><b>CPU beban</b></sel><sel>± 2–3 detik per core</sel></baris>
+        <baris><sel><b>Disk</b></sel><sel>NVMe ± 1–2 GB/s; SATA ± 400–500 MB/s</sel></baris>
+        <baris><sel><b>Tekanan</b></sel><sel>Mendekati 0 saat idle</sel></baris>
+        </tabel>
+        <paragraf><b>Perkiraan</b>, bukan hasil ukur langsung; acuan: Mint 22.3 Cinnamon idle ± 1.019 MB RAM, boot ± 22,5 detik [25]. Core i5 + RAM 8 GB jauh di atas kebutuhan minimum Mint [20].</paragraf>
+      </kolom>
+      <sumber>[20], [25]</sumber>
+    </slide>
     <slide id="opt-kernel" sub="3.2 Optimasi &amp; Sistem Terdistribusi">
       <judul>Optimasi kernel dan memori</judul>
       <tabel>
@@ -801,6 +828,7 @@ $ curl -sfL https://get.k3s.io | sh -</kode>
       <ref no="21" url="https://easylinuxtipsproject.blogspot.com/p/swappiness.html">Easy Linux Tips Project. (t.t.). Swappiness dan zswap untuk Linux Mint.</ref>
       <ref no="22" url="https://en.wikipedia.org/wiki/HarmonyOS_NEXT">Wikipedia. (t.t.). HarmonyOS NEXT.</ref>
       <ref no="24" url="https://en.wikipedia.org/wiki/Linux_Mint">Wikipedia. (t.t.). Linux Mint.</ref>
+      <ref no="25" url="https://tech-insider.org/linux-mint-vs-ubuntu-2026/">Tech Insider. (2026). Linux Mint vs Ubuntu 2026.</ref>
     </kelompok>
   </daftarpustaka>
   <!-- ============ LAPORAN LENGKAP (dari laporan Word final) ============ -->
@@ -986,13 +1014,39 @@ $ free -h
 $ cat /proc/pressure/memory</kode>
 <sumber>[12], [13], [5]</sumber>
 </subsub>
+<subsub judul="3.2.4 Uji Coba Performa pada Laptop HP Intel Core i5">
+<p>Uji coba dirancang untuk mengukur performa Linux Mint pada laptop HP dengan prosesor Intel Core i5. Spesifikasi laptop uji ditunjukkan pada Tabel 3.7.</p>
+<tabel judul="Tabel 3.7 Spesifikasi Laptop Uji">
+<baris kepala="ya"><sel><b>Komponen</b></sel><sel><b>Spesifikasi laptop uji</b></sel></baris>
+<baris><sel><b>Laptop</b></sel><sel>HP dengan prosesor Intel Core i5</sel></baris>
+<baris><sel><b>Prosesor</b></sel><sel>Intel Core i5, 4 core / 8 thread (kelas laptop)</sel></baris>
+<baris><sel><b>RAM</b></sel><sel>8 GB</sel></baris>
+<baris><sel><b>Penyimpanan</b></sel><sel>SSD 256–512 GB</sel></baris>
+<baris><sel><b>Sistem operasi</b></sel><sel>Linux Mint 22.3 Cinnamon, kernel 6.14, sistem berkas ext4</sel></baris>
+</tabel>
+<p>Pengujian dilakukan dengan skrip <i>uji-performa-mint.sh</i> yang menjalankan alat bawaan Linux Mint (systemd-analyze, free, vmstat, dd, dan /proc/pressure) dalam keadaan idle setelah semua aplikasi ditutup. Uji CPU diulang tiga kali lalu dirata-rata. Skenario dan perkiraan hasilnya ditunjukkan pada Tabel 3.8.</p>
+<tabel judul="Tabel 3.8 Skenario dan Perkiraan Hasil Uji pada Laptop HP Core i5">
+<baris kepala="ya"><sel><b>Skenario</b></sel><sel><b>Metrik</b></sel><sel><b>Alat / perintah</b></sel><sel><b>Perkiraan hasil</b></sel></baris>
+<baris><sel><b>Waktu boot</b></sel><sel>Kernel + userspace</sel><sel>systemd-analyze</sel><sel>± 15–25 detik</sel></baris>
+<baris><sel><b>Memori idle</b></sel><sel>RAM terpakai</sel><sel>free -h</sel><sel>± 0,9–1,1 GB dari 8 GB (± 12–14%)</sel></baris>
+<baris><sel><b>CPU idle</b></sel><sel>Utilisasi, load average</sel><sel>vmstat, uptime</sel><sel>Idle di atas 95%</sel></baris>
+<baris><sel><b>CPU beban</b></sel><sel>Waktu hitung prima s.d. 500.000</sel><sel>skrip uji (Python)</sel><sel>± 2–3 detik per core</sel></baris>
+<baris><sel><b>Disk</b></sel><sel>Kecepatan tulis / baca 512 MB</sel><sel>dd (oflag/iflag=direct)</sel><sel>NVMe ± 1–2 GB/s; SATA ± 400–500 MB/s</sel></baris>
+<baris><sel><b>Tekanan</b></sel><sel>PSI cpu, memory, io</sel><sel>/proc/pressure/*</sel><sel>Mendekati 0 saat idle</sel></baris>
+</tabel>
+<p>Catatan: angka pada Tabel 3.8 adalah <b>perkiraan</b> berdasarkan spesifikasi laptop dan data uji Linux Mint 22.3 Cinnamon (RAM idle sekitar 1.019 MB dan waktu boot sekitar 22,5 detik pada mesin virtual 2 vCPU, RAM 4 GB) [25], bukan hasil ukur langsung. Hasil nyata diperoleh dengan menjalankan skrip pengujian pada laptop tersebut.</p>
+<p>Dari perkiraan tersebut, Linux Mint Cinnamon hanya memakai sekitar seperdelapan RAM 8 GB saat idle, sehingga sisa memori lega untuk aplikasi. Dengan SSD, waktu boot berada di kisaran belasan sampai dua puluhan detik, dan prosesor Core i5 tetap hampir sepenuhnya idle saat tidak ada pekerjaan. Artinya, laptop HP Core i5 dengan RAM 8 GB sudah jauh di atas kebutuhan minimum Linux Mint (RAM 2 GB, disk 20 GB) [20].</p>
+<kode>$ bash uji-performa-mint.sh
+$ cat hasil-uji-mint.txt</kode>
+<sumber>[20], [25], [5]</sumber>
+</subsub>
 </sub>
 <sub judul="3.3 Optimasi OS dan Sistem Terdistribusi pada Linux Mint">
 <p><b>Kernel dan memori.</b> Menurunkan vm.swappiness menjadi 10 (disimpan di /etc/sysctl.d/99-swappiness.conf) membuat data lebih lama berada di RAM. Mengaktifkan zram atau zswap mengompresi memori di RAM sehingga akses swap ke disk berkurang. Kernel HWE (7.0) memberi dukungan driver untuk perangkat baru, dan penjadwal I/O dipilih sesuai jenis disk: none/mq-deadline untuk SSD/NVMe dan BFQ untuk HDD [5], [19], [21].</p>
 <p><b>Layanan dan desktop.</b> Aplikasi startup yang tidak perlu dimatikan, layanan lambat diperiksa dengan systemd-analyze blame, perangkat lama memakai Xfce atau MATE, serta paket dan kernel lama dibersihkan dengan apt autoremove.</p>
 <p><b>Daya dan keandalan.</b> TLP atau power-profiles-daemon mengatur frekuensi CPU dan perangkat agar baterai lebih awet. Mint 27 menambah pilihan hibernate, hybrid sleep, dan suspend-then-hibernate [16]. Timeshift membuat snapshot sebelum tuning sehingga perubahan dapat dibatalkan.</p>
 <p><b>Sistem terdistribusi.</b> Karena memakai kernel dan paket yang sama dengan Ubuntu LTS server, Linux Mint mudah menjadi bagian sistem terdistribusi [B3]:</p>
-<tabel judul="Tabel 3.7 Optimasi OS dan Sistem Terdistribusi pada Linux Mint">
+<tabel judul="Tabel 3.9 Optimasi OS dan Sistem Terdistribusi pada Linux Mint">
 <baris kepala="ya"><sel><b>Kebutuhan</b></sel><sel><b>Teknologi</b></sel></baris>
 <baris><sel>Berbagi berkas</sel><sel>Samba (SMB), NFS</sel></baris>
 <baris><sel>Transfer berkas LAN</sel><sel>Warpinator (peer-to-peer, bawaan Mint)</sel></baris>
@@ -1004,7 +1058,7 @@ $ cat /proc/pressure/memory</kode>
 </tabel>
 <p>Contoh penerapan: dua atau tiga laptop Mint dihubungkan lewat SSH, lalu menjalankan mpirun yang membagi satu perhitungan ke semua laptop, atau membentuk cluster k3s berisi satu master dan dua worker. Contoh ini memperlihatkan prinsip transparansi, skalabilitas, toleransi kesalahan, dan sinkronisasi waktu melalui NTP.</p>
 <subsub judul="3.3.1 Optimasi kernel dan memori">
-<tabel judul="Tabel 3.8 Optimasi kernel dan memori">
+<tabel judul="Tabel 3.10 Optimasi kernel dan memori">
 <baris kepala="ya"><sel><b>Teknik</b></sel><sel><b>Cara</b></sel><sel><b>Efek</b></sel></baris>
 <baris><sel>Menurunkan swappiness</sel><sel>vm.swappiness=10 di /etc/sysctl.d/99-swappiness.conf</sel><sel>RAM dipakai lebih lama sebelum swap</sel></baris>
 <baris><sel>zram / zswap</sel><sel>Paket zram-tools atau zswap.enabled=1</sel><sel>Memori dikompresi di RAM, akses disk berkurang</sel></baris>
@@ -1017,7 +1071,7 @@ $ echo "vm.swappiness=10" | sudo tee /etc/sysctl.d/99-swappiness.conf</kode>
 <sumber>[5], [19], [21]</sumber>
 </subsub>
 <subsub judul="3.3.2 Optimasi layanan, desktop, dan daya">
-<tabel judul="Tabel 3.9 Optimasi layanan, desktop, dan daya">
+<tabel judul="Tabel 3.11 Optimasi layanan, desktop, dan daya">
 <baris kepala="ya"><sel><b>Aspek</b></sel><sel><b>Penjelasan</b></sel></baris>
 <baris><sel><b>Startup dan layanan</b></sel><sel>Matikan aplikasi yang tidak perlu di Startup Applications; cari layanan lambat dengan systemd-analyze blame.</sel></baris>
 <baris><sel><b>Desktop</b></sel><sel>Pakai Xfce/MATE di perangkat lama, atau kurangi efek visual Cinnamon.</sel></baris>
@@ -1028,7 +1082,7 @@ $ echo "vm.swappiness=10" | sudo tee /etc/sysctl.d/99-swappiness.conf</kode>
 <sumber>[16]</sumber>
 </subsub>
 <subsub judul="3.3.3 Linux Mint dalam sistem terdistribusi">
-<tabel judul="Tabel 3.10 Skema Cluster Linux Mint">
+<tabel judul="Tabel 3.12 Skema Cluster Linux Mint">
 <baris kepala="ya"><sel><b>Node</b></sel><sel><b>Peran</b></sel><sel><b>Tugas</b></sel></baris>
 <baris><sel>Laptop Mint 1</sel><sel>Master</sel><sel>k3s server / mpirun</sel></baris>
 <baris><sel>Laptop Mint 2</sel><sel>Worker</sel><sel>k3s agent / MPI rank</sel></baris>
@@ -1045,7 +1099,7 @@ $ curl -sfL https://get.k3s.io | sh -</kode>
 </sub>
 <sub judul="3.4 Perbedaan OS Laptop/PC dengan Mobile OS">
 <p>Perbedaan mendasar terletak pada tujuan desain: Linux Mint mengutamakan fleksibilitas dan kendali penuh pengguna, sedangkan mobile OS mengutamakan hemat baterai, keamanan berlapis, dan pengelolaan aplikasi yang ketat.</p>
-<tabel judul="Tabel 3.11 Perbedaan OS Laptop/PC dengan Mobile OS">
+<tabel judul="Tabel 3.13 Perbedaan OS Laptop/PC dengan Mobile OS">
 <baris kepala="ya"><sel><b>Aspek</b></sel><sel><b>Linux Mint</b></sel><sel><b>Android</b></sel><sel><b>iOS</b></sel><sel><b>HarmonyOS NEXT</b></sel></baris>
 <baris><sel>Kernel</sel><sel>Linux monolitik</sel><sel>Linux (GKI)</sel><sel>XNU hybrid</sel><sel>HongMeng microkernel</sel></baris>
 <baris><sel>Lapisan aplikasi</sel><sel>GTK/Qt, X11/Wayland</sel><sel>ART, Java/Kotlin</sel><sel>Swift, SwiftUI</sel><sel>ArkTS, ArkUI</sel></baris>
@@ -1060,7 +1114,7 @@ $ curl -sfL https://get.k3s.io | sh -</kode>
 <p><b>Keamanan dan ekosistem.</b> Mobile OS menganggap setiap aplikasi tidak tepercaya sehingga menjalankannya dalam sandbox dengan izin runtime, sedangkan Mint memberi kendali penuh lewat sudo. HarmonyOS menonjolkan "distributed soft bus" untuk berpindah antarperangkat dan memiliki sekitar 5% pangsa pasar smartphone global pada Q1 2025 [22].</p>
 <p>Desktop dan mobile kini saling mendekat (layar sentuh dan gesture di Cinnamon, mode desktop di Android dan iPadOS), tetapi perbedaan tingkat kendali pengguna dan pengelolaan aplikasi latar belakang tetap ada.</p>
 <subsub judul="3.4.1 Perbandingan OS PC dan mobile OS">
-<p>Isi slide ini berupa tabel yang sudah disajikan pada Tabel 3.11. Rincian setiap barisnya dijelaskan sebagai berikut.</p>
+<p>Isi slide ini berupa tabel yang sudah disajikan pada Tabel 3.13. Rincian setiap barisnya dijelaskan sebagai berikut.</p>
 <poin><b>Kernel</b>: Linux Mint: Linux monolitik; Android: Linux (GKI); iOS: XNU hybrid; HarmonyOS NEXT: HongMeng microkernel.</poin>
 <poin><b>CPU</b>: Linux Mint: x86-64; Android: ARM64; iOS: ARM64; HarmonyOS NEXT: ARM64.</poin>
 <poin><b>Lapisan aplikasi</b>: Linux Mint: GTK/Qt, X11/Wayland; Android: ART, Java/Kotlin; iOS: Swift, SwiftUI; HarmonyOS NEXT: ArkTS, ArkUI.</poin>
@@ -1073,7 +1127,7 @@ $ curl -sfL https://get.k3s.io | sh -</kode>
 <sumber>[6], [7], [8], [9], [22]</sumber>
 </subsub>
 <subsub judul="3.4.2 Perbedaan kunci">
-<tabel judul="Tabel 3.12 Perbedaan kunci">
+<tabel judul="Tabel 3.14 Perbedaan kunci">
 <baris kepala="ya"><sel><b>Aspek</b></sel><sel><b>Penjelasan</b></sel></baris>
 <baris><sel><b>Kernel</b></sel><sel>Android memakai Linux plus Binder, ART, dan HAL. iOS memakai XNU (Mach + BSD). HarmonyOS NEXT (rilis 22 Okt 2024) memakai HongMeng tanpa kode AOSP, jadi APK tidak bisa langsung dijalankan.</sel></baris>
 <baris><sel><b>Memori</b></sel><sel>Di Mint aplikasi tetap hidup dan memakai swap. Android lmkd menghentikan proses dengan skor oom_adj tinggi lebih dulu; iOS memakai Jetsam.</sel></baris>
@@ -1091,7 +1145,7 @@ $ curl -sfL https://get.k3s.io | sh -</kode>
 <p><b>OS untuk AI.</b> Paper AIOS mengusulkan kernel yang menjadwalkan dan mengelola memori bagi agen berbasis LLM, dengan eksekusi hingga 2,1 kali lebih cepat [14].</p>
 <p><b>Lintas perangkat dan perangkat keras baru.</b> Distributed soft bus HarmonyOS dan Kubernetes di edge menunjukkan arah OS terdistribusi; confidential computing (AMD SEV, Intel TDX) melindungi data yang sedang diproses; CPU hybrid dan RISC-V menuntut penjadwal yang lebih cerdas [15], [22].</p>
 <subsub judul="3.5.1 Tren riset sistem operasi">
-<tabel judul="Tabel 3.13 Tren riset sistem operasi">
+<tabel judul="Tabel 3.15 Tren riset sistem operasi">
 <baris kepala="ya"><sel><b>Aspek</b></sel><sel><b>Penjelasan</b></sel></baris>
 <baris><sel><b>Rust di kernel Linux</b></sel><sel>Maintainers Summit Desember 2025 menyatakan status eksperimental Rust selesai; DRM diperkirakan mewajibkan driver baru dalam Rust sekitar setahun kemudian.</sel></baris>
 <baris><sel><b>eBPF</b></sel><sel>Program kecil terverifikasi berjalan di kernel tanpa reboot, untuk observability, jaringan, dan keamanan (bpftrace).</sel></baris>
@@ -1152,6 +1206,7 @@ $ curl -sfL https://get.k3s.io | sh -</kode>
 <ref no="22" url="https://en.wikipedia.org/wiki/HarmonyOS_NEXT">Wikipedia. (t.t.). HarmonyOS NEXT. Diakses dari https://en.wikipedia.org/wiki/HarmonyOS_NEXT</ref>
 <ref no="23" url="https://linuxmint.com/about.php">Linux Mint. (t.t.). <i>About Linux Mint</i>. Diakses dari https://linuxmint.com/about.php</ref>
 <ref no="24" url="https://en.wikipedia.org/wiki/Linux_Mint">Wikipedia. (t.t.). Linux Mint. Diakses dari https://en.wikipedia.org/wiki/Linux_Mint</ref>
+<ref no="25" url="https://tech-insider.org/linux-mint-vs-ubuntu-2026/">Tech Insider. (2026). <i>Linux Mint vs Ubuntu 2026</i> (data uji Linux Mint 22.3 Cinnamon dari ComputingForGeeks). Diakses dari https://tech-insider.org/linux-mint-vs-ubuntu-2026/</ref>
 </bagian>
 <bagian judul="LAMPIRAN">
 <p><b>Lampiran 1. Presentasi Web Berbasis XML</b></p>
